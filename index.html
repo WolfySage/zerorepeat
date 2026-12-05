@@ -3,71 +3,233 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZeroRepeat for YouTube — by AtrangiLabs</title>
+  <title>ZeroRepeat for YouTube & Search — Official Documentation & Preset Directory | AtrangiLabs</title>
+  <meta name="description" content="Official canonical page for ZeroRepeat for YouTube & Search by AtrangiLabs. 100% free & unlimited Chrome extension to block noisy media presets, blur Google Search clutter, and stop autoplay repeats locally." />
+  <link rel="canonical" href="https://wolfysage.github.io/zerorepeat/" />
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f1115; color: #f1f5f9; margin: 0; line-height: 1.6; }
-    .container { max-width: 780px; margin: 0 auto; padding: 48px 20px; }
-    .badge { display: inline-block; background: #1e222d; border: 1px solid #334155; color: #38bdf8; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; }
-    h1 { font-size: 36px; margin: 14px 0 8px; color: #fff; }
-    h1 span { color: #f43f5e; }
-    .lead { color: #94a3b8; font-size: 17px; margin-bottom: 28px; }
-    .card { background: #161922; border: 1px solid #262b38; border-radius: 12px; padding: 22px 24px; margin-bottom: 20px; }
-    h2 { font-size: 18px; margin-top: 0; color: #fff; }
-    ul { padding-left: 20px; color: #cbd5e1; }
-    li { margin-bottom: 8px; }
-    .pricing { display: flex; gap: 16px; flex-wrap: wrap; }
-    .tier { flex: 1; min-width: 240px; background: #1e222d; border: 1px solid #333a4d; border-radius: 10px; padding: 18px; }
-    .tier.pro { border-color: #f43f5e; }
-    .price { font-size: 24px; font-weight: 800; color: #fff; margin: 6px 0; }
-    .price s { color: #94a3b8; font-size: 15px; font-weight: 400; }
-    footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid #262b38; font-size: 13px; color: #94a3b8; }
-    a { color: #38bdf8; text-decoration: none; }
+    :root {
+      --bg: #0b0d12;
+      --surface: #141821;
+      --surface-alt: #1b202c;
+      --border: #283042;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f43f5e;
+      --cyan: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(20, 24, 33, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+    .brand { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand span { color: var(--accent); }
+    .brand small { font-size: 12px; color: var(--muted); font-weight: 500; margin-left: 8px; }
+    .nav-links { display: flex; gap: 20px; font-size: 14px; align-items: center; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      text-decoration: none !important;
+    }
+    .btn.secondary {
+      background: var(--surface-alt);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+    }
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(244, 63, 94, 0.14), transparent 60%);
+    }
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 42px; font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
+    h1 span { color: var(--accent); }
+    .hero p { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 18px; }
+    .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    section { padding: 48px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 26px; margin-bottom: 12px; }
+    .sub-desc { color: var(--muted); margin-bottom: 24px; font-size: 15px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .card h3 { font-size: 18px; margin-bottom: 8px; color: #fff; }
+    .card p, .card li { color: var(--muted); font-size: 14.5px; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: #e2e8f0;
+    }
+    .policy-list { padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <span class="badge">ATRANGILABS · CHROME EXTENSION</span>
-    <h1>Zero<span>Repeat</span> for YouTube</h1>
-    <p class="lead">Eliminate YouTube autoplay repeats, duplicate episode re-uploads, stale archive reruns, and noisy search results—100% locally inside your browser.</p>
-
-    <div class="card">
-      <h2>Core Capabilities</h2>
-      <ul>
-        <li><strong>Smart Non-Music Repeat Blocker:</strong> Automatically skips already-watched non-music videos while exempting songs, Topic/VEVO channels, and Music Mixes.</li>
-        <li><strong>Binge Mode (Sequential N+1):</strong> Keeps multi-part series playing in strict episode order.</li>
-        <li><strong>Self-Learning Episode Deduplicator:</strong> Blocks cross-channel re-uploads automatically without manual show lists.</li>
-        <li><strong>85% Monthly Catch-Up &amp; Intensive Mode:</strong> Filters stale archive reruns and enforces a 48-hour freshness window on daily uploaders.</li>
-        <li><strong>Global Channel Blacklist &amp; Saved Keyword Search Purifier:</strong> Hide noisy channels or regional variants across Home, Search, and Top News shelves.</li>
-      </ul>
+  <header>
+    <div class="container nav">
+      <div class="brand">Zero<span>Repeat</span> <small>by AtrangiLabs</small></div>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#presets">Media Presets</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms &amp; Support</a>
+      </nav>
     </div>
+  </header>
 
-    <div class="card">
-      <h2>Pricing</h2>
-      <div class="pricing">
-        <div class="tier">
-          <strong>Free Tier</strong>
-          <div class="price">$0</div>
-          <p style="color:#94a3b8;font-size:14px;">Includes Repeat Blocker, Music Exemption, Binge Mode, 85% Catch-Up, Smart Next button, and up to 5 rules per list.</p>
-        </div>
-        <div class="tier pro">
-          <strong>ZeroRepeat Pro (Lifetime)</strong>
-          <div class="price"><s>$4.99</s> $2.49 <span style="font-size:13px;color:#38bdf8;">(₹99 in India)</span></div>
-          <p style="color:#94a3b8;font-size:14px;">One-time payment. Unlocks unlimited Intensive Channels, Blocked Channels, Keyword Rules, Boolean (AND/OR/NOT) filters, and Chrome Cloud Sync.</p>
-        </div>
+  <main>
+    <div class="hero container">
+      <div class="pill">VERSION 1.3.8 · 100% FREE &amp; UNLIMITED</div>
+      <h1>Zero<span>Repeat</span> for YouTube &amp; Search</h1>
+      <p>Declutter YouTube and Google Search with one-click media block presets, sponsored ad blurring, cross-channel re-upload detection, and opt-in repeat protection—running 100% locally in your browser.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://chromewebstore.google.com/detail/zerorepeat-for-youtube/bddblkcnmioedeccocpofhmhdnknpaen" target="_blank" rel="noopener">Install from Chrome Web Store</a>
+        <a class="btn secondary" href="https://checkout.dodopayments.com/buy/pdt_0NtONLOxnjKTbyUXkQ21f?quantity=1" target="_blank" rel="noopener">☕ Buy Us a Coffee (Tip Jar)</a>
       </div>
     </div>
 
-    <div class="card" id="legal">
-      <h2>Terms, Refund &amp; Privacy Policy</h2>
-      <p style="font-size:14px;color:#cbd5e1;"><strong>Terms of Service:</strong> ZeroRepeat Pro is a one-time digital software license delivered via email immediately upon purchase. Each license key supports activation across your personal Chrome devices.</p>
-      <p style="font-size:14px;color:#cbd5e1;"><strong>Refund Policy:</strong> Because ZeroRepeat offers a full-featured Free tier to test before upgrading, all Pro license purchases are final once activated. If you experience a technical defect that we cannot resolve within 7 days of purchase, contact us for a full refund.</p>
-      <p style="font-size:14px;color:#cbd5e1;"><strong>Privacy Policy:</strong> Watch history and filter preferences are stored locally in <code>chrome.storage.local</code> (and optionally synced via your Chrome profile). AtrangiLabs does not collect, sell, or transmit browsing history to external servers.</p>
-      <p style="font-size:14px;color:#cbd5e1;"><strong>Support &amp; Contact:</strong> <a href="mailto:transculturalmedia+atrangilabs@gmail.com">transculturalmedia+atrangilabs@gmail.com</a></p>
-    </div>
+    <section id="features" class="container">
+      <h2>Core Capabilities</h2>
+      <p class="sub-desc">Simple is better than complex. Every preset, rule slot (up to 99 per list), Boolean filter, and Chrome Profile Sync option is unlocked out of the box with zero paywalls.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. One-Click Media Network Presets</h3>
+          <p>Instantly filter repetitive newsrooms and agenda-driven media ecosystems across YouTube Home feeds, Search results, Top News shelves, and Up Next sidebars—supporting both Exact and Broad Variant matching.</p>
+        </div>
+        <div class="card">
+          <h3>2. Google Search Outlet &amp; Sponsored Ad Blur</h3>
+          <p>Tick individual outlets or paste custom domains separated by commas or slashes to softly blur matching Google Search cards and Sponsored ad blocks—complete with a one-click "Show" badge on every blurred card.</p>
+        </div>
+        <div class="card">
+          <h3>3. Opt-In Non-Music Repeat Blocker</h3>
+          <p>Turn on anytime in the YouTube tab to skip already-seen non-music videos in your Up Next queue while exempting songs, Official Artist/Topic channels, and Music Mixes of any duration.</p>
+        </div>
+        <div class="card">
+          <h3>4. Cross-Channel &amp; Knockoff Deduplicator</h3>
+          <p>Detects duplicate episodes across multi-channel collaborations, retitled bilingual re-uploads (matching runtime and plot keywords), and unauthorized 45+ minute serial compilation knockoffs.</p>
+        </div>
+        <div class="card">
+          <h3>5. 85% Catch-Up &amp; 48h Intensive Mode</h3>
+          <p>Filters stale archive reruns once you are caught up on a creator's last-30-day uploads and enforces a strict 48-hour freshness cutoff on designated daily news/vlog channels.</p>
+        </div>
+        <div class="card">
+          <h3>6. Keyword Purifier &amp; Boolean Queries</h3>
+          <p>Pair YouTube search keywords with Blacklist or Whitelist channel rules, skip directly via the player bar "⏭ Next" button, or filter using AND / OR / NOT Boolean logic.</p>
+        </div>
+      </div>
+    </section>
 
-    <footer>
-      &copy; 2026 AtrangiLabs. All rights reserved. ZeroRepeat for YouTube is an independent utility and is not affiliated with YouTube or Google LLC.
-    </footer>
-  </div>
+    <section id="presets" class="container">
+      <h2>Official Media Preset Directory</h2>
+      <p class="sub-desc">Complete reference list of networks included in ZeroRepeat's built-in one-click presets.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Indian Partisan / Godi Media Preset (32 Networks)</h3>
+          <div class="chip-wrap">
+            <span class="chip">Republic TV</span><span class="chip">Republic World</span><span class="chip">Republic Bharat</span>
+            <span class="chip">Times Now</span><span class="chip">Times Now Navbharat</span><span class="chip">Times of India</span>
+            <span class="chip">Aaj Tak</span><span class="chip">ABP (All Regional)</span><span class="chip">ABPLIVE</span>
+            <span class="chip">News18</span><span class="chip">Bharat24</span><span class="chip">India Today</span>
+            <span class="chip">India TV</span><span class="chip">IndiaTV</span><span class="chip">India News</span>
+            <span class="chip">Bharat Express</span><span class="chip">DD News</span><span class="chip">DD India</span>
+            <span class="chip">Zee (All Regional)</span><span class="chip">Sudarshan News</span><span class="chip">TV9 Bharatvarsh</span>
+            <span class="chip">News Nation</span><span class="chip">News24</span><span class="chip">WION</span>
+            <span class="chip">NDTV</span><span class="chip">DNAIndiaNews</span><span class="chip">ANI</span>
+            <span class="chip">CNBC-TV18</span><span class="chip">OpIndia</span><span class="chip">Live Hindustan</span>
+            <span class="chip">Firstpost</span><span class="chip">Dainik Jagran</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Agenda &amp; State-Aligned Media Preset (16 Networks)</h3>
+          <div class="chip-wrap">
+            <span class="chip">Fox News</span><span class="chip">MS NOW</span><span class="chip">MSNBC (Archive)</span>
+            <span class="chip">CNN</span><span class="chip">Newsmax</span><span class="chip">GB News</span>
+            <span class="chip">CNews</span><span class="chip">Sky News Australia</span><span class="chip">Al Jazeera</span>
+            <span class="chip">TRT World</span><span class="chip">A Haber</span><span class="chip">Russia-1</span>
+            <span class="chip">Channel One</span><span class="chip">CGTN</span><span class="chip">CCTV</span>
+            <span class="chip">Al Arabiya</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="container">
+      <h2>Privacy Policy</h2>
+      <p class="sub-desc">Effective Date: December 2026 · Operated by AtrangiLabs</p>
+      <div class="card">
+        <ul class="policy-list">
+          <li><strong>Zero External Data Collection:</strong> ZeroRepeat does not operate external analytics or telemetry servers and never collects, sells, or transmits your browsing history, search queries, or watched video IDs.</li>
+          <li><strong>Local Browser Storage:</strong> All filter rules, preset selections, and local session memory (watched video/episode signatures used solely to skip repeats) remain strictly inside your browser's local storage (<code>chrome.storage.local</code>).</li>
+          <li><strong>Optional Chrome Profile Sync:</strong> Your filter rules back up via Google's built-in <code>chrome.storage.sync</code> solely so your settings persist across your own signed-in Chrome browsers.</li>
+          <li><strong>Host Permissions Scope:</strong> Access to <code>youtube.com</code>, <code>google.com</code>, and <code>google.co.in</code> is used exclusively on-device to hide blocked channels and softly blur user-selected domains or Sponsored ad blocks.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="terms" class="container">
+      <h2>Terms of Use, Voluntary Patronage &amp; Support</h2>
+      <div class="card">
+        <ul class="policy-list">
+          <li><strong>100% Free Software:</strong> ZeroRepeat for YouTube &amp; Search is provided free of charge with all features unlocked for personal, non-commercial use.</li>
+          <li><strong>Voluntary Tip Jar ("Buy Us a Coffee"):</strong> Optional supporter contributions are processed securely via Dodo Payments to support ongoing maintenance by AtrangiLabs. Tips do not unlock gated features or subscriptions and are voluntary contributions; if you ever make an accidental tip, contact us within 7 days for a full refund.</li>
+          <li><strong>Contact &amp; Official Canonical URL:</strong> Official releases and documentation are maintained exclusively at <a href="https://wolfysage.github.io/zerorepeat/">https://wolfysage.github.io/zerorepeat/</a>. For support or inquiries, reach out via our GitHub profile (<a href="https://github.com/wolfysage" target="_blank" rel="noopener">@wolfysage</a>) or the Chrome Web Store support tab.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 <strong>AtrangiLabs</strong> · Canonical Home of ZeroRepeat for YouTube &amp; Search
+    </div>
+  </footer>
 </body>
 </html>
