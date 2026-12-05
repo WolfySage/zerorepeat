@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ZeroRepeat for YouTube & Search — Official Documentation & Preset Directory | AtrangiLabs</title>
-  <meta name="description" content="Official canonical page for ZeroRepeat for YouTube & Search by AtrangiLabs. 100% free & unlimited Chrome extension to block noisy media presets, blur Google Search clutter, and stop autoplay repeats locally." />
+  <meta name="description" content="Official canonical page for ZeroRepeat for YouTube & Search by AtrangiLabs. 100% free & unlimited Chrome and Firefox extension to block noisy media presets, blur Google Search clutter, and stop autoplay repeats locally." />
   <link rel="canonical" href="https://wolfysage.github.io/zerorepeat/" />
   <style>
     :root {
@@ -46,14 +46,25 @@
     .brand small { font-size: 12px; color: var(--muted); font-weight: 500; margin-left: 8px; }
     .nav-links { display: flex; gap: 20px; font-size: 14px; align-items: center; }
     .btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: var(--accent);
       color: #fff;
-      font-weight: 600;
-      padding: 10px 18px;
+      font-weight: 700;
+      padding: 11px 20px;
       border-radius: 8px;
       font-size: 14px;
       text-decoration: none !important;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
+    .btn.firefox {
+      background: linear-gradient(135deg, #ff7139 0%, #e11d48 100%);
+      border: 1px solid rgba(255, 113, 57, 0.5);
     }
     .btn.secondary {
       background: var(--surface-alt);
@@ -80,7 +91,7 @@
     h1 { font-size: 42px; font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
     h1 span { color: var(--accent); }
     .hero p { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 18px; }
-    .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
     section { padding: 48px 0; border-top: 1px solid var(--border); }
     h2 { font-size: 26px; margin-bottom: 12px; }
     .sub-desc { color: var(--muted); margin-bottom: 24px; font-size: 15px; }
@@ -131,14 +142,15 @@
       <h1>Zero<span>Repeat</span> for YouTube &amp; Search</h1>
       <p>Declutter YouTube and Google Search with one-click media block presets, sponsored ad blurring, cross-channel re-upload detection, and opt-in repeat protection—running 100% locally in your browser.</p>
       <div class="cta-row">
-        <a class="btn" href="https://chromewebstore.google.com/detail/zerorepeat-for-youtube/bddblkcnmioedeccocpofhmhdnknpaen" target="_blank" rel="noopener">Install from Chrome Web Store</a>
+        <a class="btn" href="https://chromewebstore.google.com/detail/zerorepeat-for-youtube/bddblkcnmioedeccocpofhmhdnknpaen" target="_blank" rel="noopener">Install for Chrome</a>
+        <a class="btn firefox" href="https://addons.mozilla.org/en-US/firefox/addon/zerorepeat-for-youtube-search/" target="_blank" rel="noopener">Install for Firefox</a>
         <a class="btn secondary" href="https://checkout.dodopayments.com/buy/pdt_0NtONLOxnjKTbyUXkQ21f?quantity=1" target="_blank" rel="noopener">☕ Buy Us a Coffee (Tip Jar)</a>
       </div>
     </div>
 
     <section id="features" class="container">
       <h2>Core Capabilities</h2>
-      <p class="sub-desc">Simple is better than complex. Every preset, rule slot (up to 99 per list), Boolean filter, and Chrome Profile Sync option is unlocked out of the box with zero paywalls.</p>
+      <p class="sub-desc">Simple is better than complex. Every preset, rule slot (up to 99 per list), Boolean filter, and Cross-Device Profile Sync option is unlocked out of the box with zero paywalls across Chrome, Firefox Desktop, and Firefox for Android.</p>
       <div class="grid-2">
         <div class="card">
           <h3>1. One-Click Media Network Presets</h3>
@@ -207,8 +219,8 @@
       <div class="card">
         <ul class="policy-list">
           <li><strong>Zero External Data Collection:</strong> ZeroRepeat does not operate external analytics or telemetry servers and never collects, sells, or transmits your browsing history, search queries, or watched video IDs.</li>
-          <li><strong>Local Browser Storage:</strong> All filter rules, preset selections, and local session memory (watched video/episode signatures used solely to skip repeats) remain strictly inside your browser's local storage (<code>chrome.storage.local</code>).</li>
-          <li><strong>Optional Chrome Profile Sync:</strong> Your filter rules back up via Google's built-in <code>chrome.storage.sync</code> solely so your settings persist across your own signed-in Chrome browsers.</li>
+          <li><strong>Local Browser Storage:</strong> All filter rules, preset selections, and local session memory (watched video/episode signatures used solely to skip repeats) remain strictly inside your browser's local storage (<code>storage.local</code>).</li>
+          <li><strong>Optional Cross-Device Profile Sync:</strong> Your filter rules back up via your browser's built-in <code>storage.sync</code> solely so your settings persist across your own signed-in Chrome or Firefox browsers.</li>
           <li><strong>Host Permissions Scope:</strong> Access to <code>youtube.com</code>, <code>google.com</code>, and <code>google.co.in</code> is used exclusively on-device to hide blocked channels and softly blur user-selected domains or Sponsored ad blocks.</li>
         </ul>
       </div>
@@ -220,7 +232,7 @@
         <ul class="policy-list">
           <li><strong>100% Free Software:</strong> ZeroRepeat for YouTube &amp; Search is provided free of charge with all features unlocked for personal, non-commercial use.</li>
           <li><strong>Voluntary Tip Jar ("Buy Us a Coffee"):</strong> Optional supporter contributions are processed securely via Dodo Payments to support ongoing maintenance by AtrangiLabs. Tips do not unlock gated features or subscriptions and are voluntary contributions; if you ever make an accidental tip, contact us within 7 days for a full refund.</li>
-          <li><strong>Contact &amp; Official Canonical URL:</strong> Official releases and documentation are maintained exclusively at <a href="https://wolfysage.github.io/zerorepeat/">https://wolfysage.github.io/zerorepeat/</a>. For support or inquiries, reach out via our GitHub profile (<a href="https://github.com/wolfysage" target="_blank" rel="noopener">@wolfysage</a>) or the Chrome Web Store support tab.</li>
+          <li><strong>Contact &amp; Official Canonical URL:</strong> Official releases and documentation are maintained exclusively at <a href="https://wolfysage.github.io/zerorepeat/">https://wolfysage.github.io/zerorepeat/</a>. For support or inquiries, reach out via our GitHub profile (<a href="https://github.com/wolfysage" target="_blank" rel="noopener">@wolfysage</a>) or the Chrome Web Store / Firefox Add-ons support tabs.</li>
         </ul>
       </div>
     </section>
